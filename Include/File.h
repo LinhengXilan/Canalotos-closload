@@ -1,8 +1,8 @@
 /**
  * @file Include/File.h
  * @author LinhengXilan
- * @version 0.0.0.4
- * @date 2026-12-9
+ * @version 0.0.0.5
+ * @date 2026-12-13
  */
 
 #ifndef FILE_H
@@ -10,6 +10,9 @@
 
 #include <Uefi.h>
 #include <Protocol/SimpleFileSystem.h>
+
+constexpr UINT64 MAX_FILE_SIZE = 16u * 1024u; ///< 最大文件大小为4KB。
+constexpr UINT16 FILE_ALIGN_SIZE = 0x1000; ///< 文件对齐大小为4KB。
 
 /**
  * @brief 打开Boot卷。
@@ -37,6 +40,6 @@ EFI_STATUS OpenBootVolume(IN EFI_HANDLE imageHandle, OUT EFI_FILE_PROTOCOL** roo
  * @retval EFI_NOT_FOUND         文件未找到或文件为空。
  * @retval EFI_LOAD_ERROR        要读取的文件过大。
  */
-EFI_STATUS ReadFile(IN EFI_FILE_PROTOCOL* root, IN CONST CHAR16* path, OUT VOID** buffer, OUT UINTN* bufferSize);
+EFI_STATUS ReadFile(IN EFI_FILE_PROTOCOL* root, IN const CHAR16* path, OUT VOID** buffer, OUT UINTN* bufferSize);
 
 #endif

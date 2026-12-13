@@ -3,6 +3,7 @@
   <ItemGroup>
     <ClCompile Include="UefiMain.cpp" />
     <ClCompile Include="File.cpp" />
+    <ClCompile Include="Pe.cpp" />
   </ItemGroup>
   <ItemGroup>
     <None Include="CanalotuUefiOptions.props" />
@@ -10,5 +11,7 @@
   <ItemGroup>
     <ClInclude Include="Include\File.h" />
     <ClInclude Include="Include\Version.h" />
+    <ClInclude Include="Include\Pe.h" />
+    <ClInclude Include="Include\Kernel.h" />
   </ItemGroup>
 </Project>

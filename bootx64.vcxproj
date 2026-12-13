@@ -135,7 +135,7 @@
       <TreatWChar_tAsBuiltInType>false</TreatWChar_tAsBuiltInType>
       <RuntimeTypeInfo>false</RuntimeTypeInfo>
       <OpenMPSupport>false</OpenMPSupport>
-      <DisableSpecificWarnings>5045;4820;4514</DisableSpecificWarnings>
+      <DisableSpecificWarnings>5045;4820;4514;4711</DisableSpecificWarnings>
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
       <FloatingPointModel>Default</FloatingPointModel>
     </ClCompile>
@@ -158,6 +158,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="File.cpp" />
+    <ClCompile Include="Pe.cpp" />
     <ClCompile Include="UefiMain.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -170,6 +171,8 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Include\File.h" />
+    <ClInclude Include="Include\Kernel.h" />
+    <ClInclude Include="Include\Pe.h" />
     <ClInclude Include="Include\Version.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

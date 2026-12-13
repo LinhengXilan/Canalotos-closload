@@ -1,8 +1,8 @@
 /**
  * @file Include/File.h
  * @author LinhengXilan
- * @version 0.0.0.4
- * @date 2026-12-9
+ * @version 0.0.0.5
+ * @date 2026-12-13
  */
 
 #include <File.h>
@@ -44,7 +44,7 @@ EFI_STATUS OpenBootVolume(EFI_HANDLE imageHandle, EFI_FILE_PROTOCOL** root)
 	return fs->OpenVolume(fs, root);
 }
 
-EFI_STATUS ReadFile(IN EFI_FILE_PROTOCOL* root, IN CONST CHAR16* path, OUT VOID** buffer, OUT UINTN* bufferSize)
+EFI_STATUS ReadFile(IN EFI_FILE_PROTOCOL* root, IN const CHAR16* path, OUT VOID** buffer, OUT UINTN* bufferSize)
 {
 	if (root == NULL || path == NULL || buffer == NULL || bufferSize == NULL)
 	{
@@ -96,7 +96,7 @@ EFI_STATUS ReadFile(IN EFI_FILE_PROTOCOL* root, IN CONST CHAR16* path, OUT VOID*
 		return EFI_NOT_FOUND;
 	}
 
-	if (fileSize > 2u * 1024u)
+	if (fileSize > MAX_FILE_SIZE)
 	{
 		file->Close(file);
 		return EFI_LOAD_ERROR;
