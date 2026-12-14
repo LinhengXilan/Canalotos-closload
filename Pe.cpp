@@ -1,8 +1,8 @@
 /**
  * @file Pe.cpp
  * @author LinhengXilan
- * @version 0.0.0.5
- * @date 2026-12-13
+ * @version 0.0.0.6
+ * @date 2026-12-14
  */
 
 #include <Pe.h>
@@ -17,7 +17,7 @@ EFI_STATUS CheckPeImage(IN const VOID* fileBuffer, IN UINTN fileSize, OUT PeImag
 		return EFI_INVALID_PARAMETER;
 	}
 
-	gBS->SetMem(info, sizeof(*info), 0);
+	gBS->SetMem(info, sizeof(PeImageInfo), 0);
 	info->status = FALSE;
 
 	/* vvv DOS头 vvv */

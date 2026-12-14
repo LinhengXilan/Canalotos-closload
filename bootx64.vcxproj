@@ -158,6 +158,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="File.cpp" />
+    <ClCompile Include="Memory.cpp" />
     <ClCompile Include="Pe.cpp" />
     <ClCompile Include="UefiMain.cpp" />
   </ItemGroup>
@@ -172,6 +173,7 @@
   <ItemGroup>
     <ClInclude Include="Include\File.h" />
     <ClInclude Include="Include\Kernel.h" />
+    <ClInclude Include="Include\Memory.h" />
     <ClInclude Include="Include\Pe.h" />
     <ClInclude Include="Include\Version.h" />
   </ItemGroup>

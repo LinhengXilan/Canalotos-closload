@@ -1,8 +1,8 @@
 /**
  * @file Include/Pe.h
  * @author LinhengXilan
- * @version 0.0.0.5
- * @date 2026-12-13
+ * @version 0.0.0.6
+ * @date 2026-12-14
  */
 
 #ifndef PE_H
@@ -26,15 +26,15 @@ struct PeImageInfo
 };
 
 /**
- * @brief 检查PE文件头是否符合boot要求
+ * @brief 检查PE文件头是否符合boot要求。
  * 
  * @param [in]  fileBuffer 存储内核文件的缓冲区
  * @param [in]  fileSize 文件大小
  * @param [out] info 内核映像信息
  * 
  * @retval EFI_INVALID_PARAMETER fileBuffer或info为空。
- * @retval EFI_LOAD_ERROR  见info->reason。
- * @retval EFI_UNSUPPORTED 不支持的内核格式
+ * @retval EFI_LOAD_ERROR        见info->reason。
+ * @retval EFI_UNSUPPORTED       不支持的内核格式。
  */
 EFI_STATUS CheckPeImage(IN const VOID* fileBuffer, IN UINTN fileSize, OUT PeImageInfo* info);
 
@@ -48,14 +48,15 @@ EFI_STATUS CheckPeImage(IN const VOID* fileBuffer, IN UINTN fileSize, OUT PeImag
 
 
 /**
- * @brief
+ * @brief 重定位并获取内核基址。
  *
  * @param [in]      fileBuffer 存储内核文件的缓冲区
  * @param [in, out] info       内核映像信息
  * @param [out]     address    内核加载的地址
  *
- * @retval 
- * @retval 
+ * @retval EFI_INVALID_PARAMETER 函数参数为空。
+ * @retval EFI_LOAD_ERROR        见info->reason。
+ * @retval EFI_UNSUPPORTED       不支持的内核格式。
  */
 EFI_STATUS LoadPeImage(IN VOID* fileBuffer, IN OUT PeImageInfo* info, OUT EFI_PHYSICAL_ADDRESS* address);
 
