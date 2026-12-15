@@ -1,5 +1,5 @@
-# bootx64
-bootx64是一个用于加载Canalotos内核文件(closkrnl.exe)的EFI应用程序.
+# closload
+closload是一个用于加载Canalotos内核文件(closkrnl.exe)的EFI应用程序.
 
 ## 内核
 ### 要求

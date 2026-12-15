@@ -46,9 +46,9 @@
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
-    <OutDir>$(SolutionDir)Binary\$(Configuration)\Canalotos\EFI\Boot\</OutDir>
+    <OutDir>$(SolutionDir)Binary\$(Configuration)\Canalotos\EFI\Canalotos\</OutDir>
     <IntDir>$(SolutionDir)Intermediate\$(Configuration)\$(ProjectName)\</IntDir>
-    <TargetName>bootx64</TargetName>
+    <TargetName>$(ProjectName)</TargetName>
     <TargetExt>.efi</TargetExt>
     <IncludePath />
     <ExternalIncludePath />
@@ -59,9 +59,9 @@
     <GenerateManifest>false</GenerateManifest>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <OutDir>$(SolutionDir)Binary\$(Configuration)\Canalotos\EFI\Boot\</OutDir>
+    <OutDir>$(SolutionDir)Binary\$(Configuration)\Canalotos\EFI\Canalotos\</OutDir>
     <IntDir>$(SolutionDir)Intermediate\$(Configuration)\$(ProjectName)\</IntDir>
-    <TargetName>bootx64</TargetName>
+    <TargetName>$(ProjectName)</TargetName>
     <IncludePath />
     <ExternalIncludePath />
     <ReferencePath />
