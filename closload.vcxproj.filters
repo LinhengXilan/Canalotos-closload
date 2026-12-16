@@ -5,6 +5,7 @@
     <ClCompile Include="File.cpp" />
     <ClCompile Include="Pe.cpp" />
     <ClCompile Include="Memory.cpp" />
+    <ClCompile Include="Graphics.cpp" />
   </ItemGroup>
   <ItemGroup>
     <None Include="CanalotuUefiOptions.props" />
@@ -15,5 +16,6 @@
     <ClInclude Include="Include\Pe.h" />
     <ClInclude Include="Include\Kernel.h" />
     <ClInclude Include="Include\Memory.h" />
+    <ClInclude Include="Include\Graphics.h" />
   </ItemGroup>
 </Project>

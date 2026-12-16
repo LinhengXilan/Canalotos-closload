@@ -46,7 +46,7 @@
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
-    <OutDir>$(SolutionDir)Binary\$(Configuration)\Canalotos\EFI\Canalotos\</OutDir>
+    <OutDir>$(SolutionDir)Binary\$(Configuration)\EFI\Canalotos\</OutDir>
     <IntDir>$(SolutionDir)Intermediate\$(Configuration)\$(ProjectName)\</IntDir>
     <TargetName>$(ProjectName)</TargetName>
     <TargetExt>.efi</TargetExt>
@@ -59,7 +59,7 @@
     <GenerateManifest>false</GenerateManifest>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <OutDir>$(SolutionDir)Binary\$(Configuration)\Canalotos\EFI\Canalotos\</OutDir>
+    <OutDir>$(SolutionDir)Binary\$(Configuration)\EFI\Canalotos\</OutDir>
     <IntDir>$(SolutionDir)Intermediate\$(Configuration)\$(ProjectName)\</IntDir>
     <TargetName>$(ProjectName)</TargetName>
     <IncludePath />
@@ -158,6 +158,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="File.cpp" />
+    <ClCompile Include="Graphics.cpp" />
     <ClCompile Include="Memory.cpp" />
     <ClCompile Include="Pe.cpp" />
     <ClCompile Include="UefiMain.cpp" />
@@ -172,6 +173,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Include\File.h" />
+    <ClInclude Include="Include\Graphics.h" />
     <ClInclude Include="Include\Kernel.h" />
     <ClInclude Include="Include\Memory.h" />
     <ClInclude Include="Include\Pe.h" />

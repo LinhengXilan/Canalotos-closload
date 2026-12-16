@@ -1,8 +1,8 @@
 /**
  * @file UefiMain.cpp
  * @author LinhengXilan
- * @version 0.0.0.6
- * @date 2026-12-14
+ * @version 0.0.0.7
+ * @date 2026-12-16
  */
 
 #include <Library/UefiApplicationEntryPoint.h>
@@ -61,11 +61,27 @@ EFI_STATUS EFIAPI UefiMain(EFI_HANDLE imageHandle, EFI_SYSTEM_TABLE* systemTable
 
     /* vvv 获取内存信息 vvv */
     MemoryInfo memoryInfo{};
-    GetMemoryInfo(&memoryInfo);
+    status = GetMemoryInfo(&memoryInfo);
+    if (EFI_ERROR(status))
+    {
+        Print(L"Failed to GetMemoryInfo!\n");
+        return status;
+    }
 
+    /* vvv 获取图形信息 vvv */
+    GraphicsInfo graphicsInfo{};
+    GetGraphicsInfo(&graphicsInfo);
+    if (EFI_ERROR(status))
+    {
+        Print(L"Failed to GetGraphicsInfo!\n");
+        return status;
+    }
 
     KernelBootInfo bootInfo{};
-    bootInfo.memory = memoryInfo;
+    gBS->SetMem(&bootInfo, sizeof(KernelBootInfo), 0);
+    gBS->CopyMem(&bootInfo.memory, &memoryInfo, sizeof(MemoryInfo)); 
+    gBS->CopyMem(&bootInfo.graphics, &graphicsInfo, sizeof(GraphicsInfo));
+
     /* vvv 跳转至内核 vvv */
     KernelEntry kernelMain = reinterpret_cast<KernelEntry>(kernelEntryPoint);
     INT32 result = kernelMain(&bootInfo);
