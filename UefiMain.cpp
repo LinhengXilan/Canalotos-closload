@@ -1,8 +1,8 @@
 /**
  * @file UefiMain.cpp
  * @author LinhengXilan
- * @version 0.0.0.7
- * @date 2026-12-16
+ * @version 0.0.0.8
+ * @date 2026-12-18
  */
 
 #include <Library/UefiApplicationEntryPoint.h>
@@ -14,6 +14,7 @@
 #include <Pe.h>
 #include <Kernel.h>
 #include <Memory.h>
+#include <Library/MemoryAllocationLib.h>
 
 EFI_STATUS EFIAPI UefiMain(EFI_HANDLE imageHandle, EFI_SYSTEM_TABLE* systemTable)
 {
@@ -24,6 +25,7 @@ EFI_STATUS EFIAPI UefiMain(EFI_HANDLE imageHandle, EFI_SYSTEM_TABLE* systemTable
     if (EFI_ERROR(status))
     {
 	    Print(L"Failed to OpenBootVolume: %r\n", status);
+        return status;
     }
 	Print(L"OpenBootVolume.\n");
 
@@ -34,6 +36,7 @@ EFI_STATUS EFIAPI UefiMain(EFI_HANDLE imageHandle, EFI_SYSTEM_TABLE* systemTable
     if (EFI_ERROR(status))
     {
         Print(L"Failed to ReadFile: %r\n", status);
+        return status;
     }
     Print(L"ReadFile.\n");
     Print(L"Kernel file size is %llu bytes\n", kernelSize);
@@ -59,35 +62,57 @@ EFI_STATUS EFIAPI UefiMain(EFI_HANDLE imageHandle, EFI_SYSTEM_TABLE* systemTable
     kernelEntryPoint = kernelBase + peImageInfo.entryPoint;
     Print(L"Kernel base=0x%lx entry=0x%lx\n", kernelBase, kernelEntryPoint);
 
-    /* vvv 获取内存信息 vvv */
-    MemoryInfo memoryInfo{};
-    status = GetMemoryInfo(&memoryInfo);
-    if (EFI_ERROR(status))
-    {
-        Print(L"Failed to GetMemoryInfo!\n");
-        return status;
-    }
-
     /* vvv 获取图形信息 vvv */
     GraphicsInfo graphicsInfo{};
-    GetGraphicsInfo(&graphicsInfo);
+    status = GetGraphicsInfo(&graphicsInfo);
     if (EFI_ERROR(status))
     {
-        Print(L"Failed to GetGraphicsInfo!\n");
+        Print(L"Failed to GetGraphicsInfo: %r\n", status);
         return status;
     }
 
     KernelBootInfo bootInfo{};
-    gBS->SetMem(&bootInfo, sizeof(KernelBootInfo), 0);
-    gBS->CopyMem(&bootInfo.memory, &memoryInfo, sizeof(MemoryInfo)); 
     gBS->CopyMem(&bootInfo.graphics, &graphicsInfo, sizeof(GraphicsInfo));
+
+    /* vvv 退出BootServices vvv */
+    status = gBS->SetWatchdogTimer(0, 0, 0, NULL);
+    if (EFI_ERROR(status))
+    {
+        Print(L"Failed to SetWatchdogTimer: %r\n", status);
+        return status;
+    }
+
+    for (UINTN i = 0; i < 10; i++)
+    {
+		MemoryInfo memoryInfo{};
+        status = GetMemoryInfo(&memoryInfo);
+        if (EFI_ERROR(status))
+        {
+            Print(L"Failed to GetMemoryInfo: %r\n", status);
+            return status;
+        }
+        gBS->CopyMem(&bootInfo.memory, &memoryInfo, sizeof(MemoryInfo));
+        status = gBS->ExitBootServices(imageHandle, memoryInfo.mapKey);
+        if (!EFI_ERROR(status))
+        {
+            break;
+        }
+        FreePool(bootInfo.memory.map);
+    }
+
+    if (EFI_ERROR(status))
+    {
+        Print(L"Failed to ExitBootServices: %r\n", status);
+        return status;
+    }
 
     /* vvv 跳转至内核 vvv */
     KernelEntry kernelMain = reinterpret_cast<KernelEntry>(kernelEntryPoint);
     INT32 result = kernelMain(&bootInfo);
+    (void)result;
 
     /* vvv 无法到达 vvv */
-	Print(L"Hello UEFI World!\n");
+    gST->RuntimeServices->ResetSystem(EfiResetCold, EFI_SUCCESS, 0, NULL);
 
     while (true)
     {

@@ -1,8 +1,8 @@
 /**
  * @file Include/Version.h
  * @author LinhengXilan
- * @version 0.0.0.7
- * @date 2026-12-16
+ * @version 0.0.0.8
+ * @date 2026-12-18
  */
 
 #ifndef VERSION_H
@@ -15,7 +15,7 @@ namespace bootx64Version
 	inline constexpr UINT64 Major = 0;
 	inline constexpr UINT64 Minor = 0;
 	inline constexpr UINT64 Patch = 0;
-	inline constexpr UINT64 Build = 7;
+	inline constexpr UINT64 Build = 8;
 }
 
 #endif
