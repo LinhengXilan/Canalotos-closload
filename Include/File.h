@@ -1,8 +1,8 @@
 /**
  * @file Include/File.h
  * @author LinhengXilan
- * @version 0.0.0.5
- * @date 2026-12-13
+ * @version 0.0.1.9
+ * @date 2026-12-20
  */
 
 #ifndef FILE_H
@@ -11,8 +11,7 @@
 #include <Uefi.h>
 #include <Protocol/SimpleFileSystem.h>
 
-constexpr UINT64 MAX_FILE_SIZE = 16u * 1024u; ///< 最大文件大小为4KB。
-constexpr UINT16 FILE_ALIGN_SIZE = 0x1000; ///< 文件对齐大小为4KB。
+constexpr UINTN MAX_FILE_SIZE = 16u * 1024u; ///< 最大文件大小为16KB。
 
 /**
  * @brief 打开Boot卷。

@@ -1,8 +1,8 @@
 /**
  * @file Include/Pe.h
  * @author LinhengXilan
- * @version 0.0.0.6
- * @date 2026-12-14
+ * @version 0.0.1.9
+ * @date 2026-12-20
  */
 
 #ifndef PE_H
@@ -10,6 +10,9 @@
 
 #include <Uefi.h>
 #include <IndustryStandard/PeImage.h>
+
+constexpr UINTN IMAGE_SIZE_MAX = 32u * 1024u; // image的最大加载大小
+constexpr UINT16 IMAGE_ALIGN_SIZE = 0x1000; ///< 文件对齐大小为4KB。
 
 struct PeImageInfo
 {

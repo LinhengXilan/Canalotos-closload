@@ -1,14 +1,13 @@
 /**
  * @file Pe.cpp
  * @author LinhengXilan
- * @version 0.0.0.6
- * @date 2026-12-14
+ * @version 0.0.1.9
+ * @date 2026-12-20
  */
 
 #include <Pe.h>
 #include <Library/UefiBootServicesTableLib.h>
 #include <IndustryStandard/PeImage.h>
-#include <File.h>
 
 EFI_STATUS CheckPeImage(IN const VOID* fileBuffer, IN UINTN fileSize, OUT PeImageInfo* info)
 {
@@ -82,7 +81,7 @@ EFI_STATUS CheckPeImage(IN const VOID* fileBuffer, IN UINTN fileSize, OUT PeImag
 		return EFI_UNSUPPORTED;
 	}
 
-	if (optionalHeader.SizeOfImage == 0 || optionalHeader.SizeOfImage > MAX_FILE_SIZE)
+	if (optionalHeader.SizeOfImage == 0 || optionalHeader.SizeOfImage > IMAGE_SIZE_MAX)
 	{
 		info->reason = L"The optional header is corrupted!";
 		return EFI_LOAD_ERROR;
@@ -94,8 +93,7 @@ EFI_STATUS CheckPeImage(IN const VOID* fileBuffer, IN UINTN fileSize, OUT PeImag
 		return EFI_LOAD_ERROR;
 	}
 
-
-	if (optionalHeader.SectionAlignment != FILE_ALIGN_SIZE)
+	if (optionalHeader.SectionAlignment != IMAGE_ALIGN_SIZE)
 	{
 		info->reason = L"Unsupported file alignment!";
 		return EFI_UNSUPPORTED;
